@@ -10,6 +10,7 @@ import jakarta.persistence.OneToMany;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.EnumType;
+import jakarta.persistence.Transient;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -35,6 +36,9 @@ public class Provider {
 
   private String logoUrl;
 
+  @Transient
+  private ProviderAddress providerAddress;
+
   @Enumerated(EnumType.STRING)
   private TypeProvider typeProvider;
 
@@ -47,6 +51,7 @@ public Provider(String name, String description, String logoUrl, TypeProvider ty
     this.name = name;
     this.description = description;
     this.logoUrl = logoUrl;
+    this.providerAddress = new ProviderAddress();
     this.typeProvider = typeProvider;
     this.offerings = new ArrayList<>();
   }
